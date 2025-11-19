@@ -64,7 +64,22 @@ class SwimmingCreature(Creature):
         print(f"It splashes {target.name} for {self.attack_power} damage!")
         target.hp -= self.attack_power
         print(f"{target.name} HP is now {target.hp}")
-        
+
+class FireCreature(Creature):
+    def __init__(self, name, hp, attack_power):
+        super().__init__(name, hp, attack_power)
+        self.fire_level = 100
+
+    def emit_fire(self,new_fire_level):
+        self.fire_level = new_fire_level
+        print(f"{self.name} emits a new fire level at {self.fire_level}.")
+    
+    def attack(self,target):
+        print(f"{self.name} unleashes a blazing attack with fire level {self.fire_level}!")
+        print(f"It shoot fire at {target.name} for {self.attack_power} damage!")
+        target.hp -= self.attack_power
+        print(f"{target.name} HP is now {target.hp}")
+
 if __name__ == "__main__":
     print("=== Creature Class Tests ===\n")
 
@@ -116,6 +131,7 @@ if __name__ == "__main__":
     print("=== Tests Completed ===")
     print()
 
+    #Test 7: FlyingCreature tests
     print("=== FlyingCreature Tests ===\n")
     hawk = FlyingCreature("Sky Hawk", 50, 8)
     hawk.fly_to(120)
@@ -128,6 +144,8 @@ if __name__ == "__main__":
     print()
     print("=== Tests Completed ===")
     print()
+
+    #Test 8: SwimmingCreature tests
     print("=== SwimmingCreature Tests ===\n")
     serpent = SwimmingCreature("Aqua Serpent", 60, 7)
     serpent.dive_to(30)
@@ -136,5 +154,18 @@ if __name__ == "__main__":
     dummy = Creature("Practice Dummy", 40, 0)
     serpent.attack(dummy)
     print(f"Dummy HP should be 33 → Actual: {dummy.hp}")
+    print()
+    print("=== Tests Completed ===")
+    print()
+
+    #Test 8: FireCreature tests
+    print("=== FireCreature Tests ===\n")
+    peashooter = FireCreature("Fire Peashooter", 60, 67)
+    peashooter.emit_fire(99)
+    print(f"fire level should be 99 → Actual: {peashooter.fire_level}")
+
+    dummy = Creature("Practice Dummy", 40, 0)
+    peashooter.attack(dummy)
+    print(f"Dummy HP should be 0 → Actual: {dummy.hp}")
     print()
     print("=== Tests Completed ===")
