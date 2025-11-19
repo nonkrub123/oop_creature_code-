@@ -158,7 +158,7 @@ if __name__ == "__main__":
     print("=== Tests Completed ===")
     print()
 
-    #Test 8: FireCreature tests
+    #Test 9: FireCreature tests
     print("=== FireCreature Tests ===\n")
     peashooter = FireCreature("Fire Peashooter", 60, 67)
     peashooter.emit_fire(99)
