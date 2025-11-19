@@ -1,19 +1,19 @@
 class Creature:
     def __init__(self, name, hp, attack_power):
         self.name = name
-        self.__hp = hp
+        self.hp = hp
         self.attack_power = attack_power
     
-    @property
-    def hp(self):
-        if self.is_alive():
-            return self.__hp
-        else:
-            return 0
+    # @property
+    # def hp(self):
+    #     if self.is_alive():
+    #         return self.__hp
+    #     else:
+    #         return 0
     
-    @hp.setter
-    def hp(self, value):
-        self.__hp = value
+    # @hp.setter
+    # def hp(self, value):
+    #     self.__hp = value
         
     def attack(self, target):
         if not self.is_alive():
@@ -24,13 +24,28 @@ class Creature:
         target.hp -= self.attack_power
 
     def is_alive(self):
-        return self.__hp > 0
+        return self.hp > 0
 
     def __str__(self):
         if self.is_alive():
             return f"{self.name} (HP: {self.hp})"
             
-
+class SwimmingCreature(Creature):
+    """Your code here"""
+    def __init__(self, name, hp, attack_power):
+        super().__init__(name, hp, attack_power)
+        self.depth = 0
+    
+    def dive_to(self,new_depth):
+        self.depth = new_depth
+        print(f"{self.name} dives to depth {self.depth} meters.")
+    
+    def attack(self,target):
+        print(f"{self.name} attacks from underwater at depth {self.depth}!")
+        print(f"It splashes {target.name} for {self.attack_power} damage!")
+        target.hp -= self.attack_power
+        print(f"{target.name} HP is now {target.hp}")
+        
 if __name__ == "__main__":
     print("=== Creature Class Tests ===\n")
 
@@ -79,5 +94,16 @@ if __name__ == "__main__":
     goblin.attack(slime)
     print(f"Slime should be at HP 0 → Actual: {slime.hp}")
     print()
+    print("=== Tests Completed ===")
+    print()
 
+    print("=== SwimmingCreature Tests ===\n")
+    serpent = SwimmingCreature("Aqua Serpent", 60, 7)
+    serpent.dive_to(30)
+    print(f"Depth should be 30 → Actual: {serpent.depth}")
+
+    dummy = Creature("Practice Dummy", 40, 0)
+    serpent.attack(dummy)
+    print(f"Dummy HP should be 33 → Actual: {dummy.hp}")
+    print()
     print("=== Tests Completed ===")
