@@ -49,6 +49,22 @@ class FlyingCreature(Creature):
         target.hp -= self.attack_power
         print(f"{target.name} HP is now {target.hp}")
 
+class SwimmingCreature(Creature):
+    """Your code here"""
+    def __init__(self, name, hp, attack_power):
+        super().__init__(name, hp, attack_power)
+        self.depth = 0
+    
+    def dive_to(self,new_depth):
+        self.depth = new_depth
+        print(f"{self.name} dives to depth {self.depth} meters.")
+    
+    def attack(self,target):
+        print(f"{self.name} attacks from underwater at depth {self.depth}!")
+        print(f"It splashes {target.name} for {self.attack_power} damage!")
+        target.hp -= self.attack_power
+        print(f"{target.name} HP is now {target.hp}")
+        
 if __name__ == "__main__":
     print("=== Creature Class Tests ===\n")
 
@@ -112,3 +128,13 @@ if __name__ == "__main__":
     print()
     print("=== Tests Completed ===")
     print()
+    print("=== SwimmingCreature Tests ===\n")
+    serpent = SwimmingCreature("Aqua Serpent", 60, 7)
+    serpent.dive_to(30)
+    print(f"Depth should be 30 → Actual: {serpent.depth}")
+
+    dummy = Creature("Practice Dummy", 40, 0)
+    serpent.attack(dummy)
+    print(f"Dummy HP should be 33 → Actual: {dummy.hp}")
+    print()
+    print("=== Tests Completed ===")
