@@ -1,19 +1,19 @@
 class Creature:
     def __init__(self, name, hp, attack_power):
         self.name = name
-        self.__hp = hp
+        self.hp = hp
         self.attack_power = attack_power
     
-    @property
-    def hp(self):
-        if self.is_alive():
-            return self.__hp
-        else:
-            return 0
+    # @property
+    # def hp(self):
+    #     if self.is_alive():
+    #         return self.__hp
+    #     else:
+    #         return 0
     
-    @hp.setter
-    def hp(self, value):
-        self.__hp = value
+    # @hp.setter
+    # def hp(self, value):
+    #     self.__hp = value
         
     def attack(self, target):
         if not self.is_alive():
@@ -24,7 +24,7 @@ class Creature:
         target.hp -= self.attack_power
 
     def is_alive(self):
-        return self.__hp > 0
+        return self.hp > 0
 
     def __str__(self):
         if self.is_alive():
